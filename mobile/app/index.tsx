@@ -1,13 +1,14 @@
 import React, { useRef, useState } from "react";
 import { ActivityIndicator, BackHandler, Linking, Platform, Pressable, StyleSheet, Text, View } from "react-native";
-import { WebView, WebViewNavigation } from "react-native-webview";
+import { WebView } from "react-native-webview";
 import { useFocusEffect } from "expo-router";
 
 const HOME = "https://nobti.anaslaghouasli.workers.dev";
 const HOST = "nobti.anaslaghouasli.workers.dev";
 
 export default function HomeScreen() {
-  const web = useRef<WebView>(null);
+  const WebViewAny = WebView as any;
+  const web = useRef<any>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [canGoBack, setCanGoBack] = useState(false);
@@ -23,7 +24,7 @@ export default function HomeScreen() {
     }, [canGoBack])
   );
 
-  const navigation = (request: WebViewNavigation) => {
+  const navigation = (request: { url: string }) => {
     const url = request.url;
     if (url.startsWith("https://") || url.startsWith("http://")) {
       try {
@@ -42,7 +43,7 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.root}>
-      <WebView
+      <WebViewAny
         ref={web}
         source={{ uri: HOME }}
         style={styles.web}
@@ -84,7 +85,7 @@ const styles = StyleSheet.create({
   loader: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: "#050a07" },
   loadingText: { color: "#d7ff70", fontSize: 18, fontWeight: "800", marginTop: 12, letterSpacing: 2 },
   topLoader: { position: "absolute", top: 8, right: 12 },
-  error: { ...StyleSheet.absoluteFillObject, backgroundColor: "#050a07", alignItems: "center", justifyContent: "center", padding: 28 },
+  error: { ...StyleSheet.absoluteFill, backgroundColor: "#050a07", alignItems: "center", justifyContent: "center", padding: 28 },
   logo: { color: "#d7ff70", fontSize: 76, fontWeight: "900" },
   title: { color: "#fff", fontSize: 21, fontWeight: "800", marginTop: 18 },
   message: { color: "#aab4a6", fontSize: 14, textAlign: "center", marginTop: 10 },
