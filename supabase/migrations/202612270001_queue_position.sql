@@ -8,7 +8,7 @@ returns boolean
 language sql
 security definer
 set search_path = public
-as $
+as $function$
   with changed as (
     update public.queue_entries
     set whatsapp_opt_in = coalesce(p_opt_in, false)
@@ -16,7 +16,7 @@ as $
     returning 1
   )
   select exists(select 1 from changed);
-$;
+$function$;
 
 revoke all on function public.set_ticket_whatsapp_optin(text, boolean) from public;
 grant execute on function public.set_ticket_whatsapp_optin(text, boolean) to anon, authenticated;
@@ -34,7 +34,7 @@ returns table (
 language sql
 security definer
 set search_path = public
-as $$
+as $function$$
   select
     q.ticket_number,
     q.status::text,
