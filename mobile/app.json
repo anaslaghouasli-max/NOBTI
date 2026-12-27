@@ -32,7 +32,8 @@
       "adaptiveIcon": {
         "backgroundColor": "#102a22"
       },
-      "package": "ma.nobti.mobile"
+      "package": "ma.nobti.mobile",
+      "softwareKeyboardLayoutMode": "resize"
     },
     "ios": {
       "supportsTablet": true,
