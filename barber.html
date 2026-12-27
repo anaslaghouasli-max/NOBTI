@@ -30,6 +30,58 @@ button.secondary{background:var(--deep);color:white}
 .tag{background:#edf5e2;border-radius:20px;padding:5px 9px}
 .msg{color:#58734d}
 @media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.card{padding:19px}.row button{min-width:0}}
+
+/* NOBTI owner workspace v2 */
+:root{--bg:#edf1e9;--paper:#fffefa;--ink:#17241e;--muted:#758279;--line:#e0e8de;--green:#d7ff70;--deep:#102a22;--mint:#e5f1df;--violet:#eae6ff}
+body{min-height:100vh;background:linear-gradient(135deg,#e8efe4 0%,#f5f5ef 50%,#eeebfa 100%);position:relative}
+body:before{content:"";position:fixed;z-index:-1;width:420px;height:420px;top:-190px;left:-140px;border-radius:50%;background:#c5e6a744;pointer-events:none}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(15px,4vh,42px) 18px}
+.card{border:1px solid #ffffffd9;border-radius:25px;padding:clamp(20px,4vw,34px);background:rgba(255,254,250,.95);box-shadow:0 22px 65px #1b382012;backdrop-filter:blur(12px)}
+.card:first-child:before{height:6px;background:linear-gradient(90deg,#d7ff70,#9fe2ad,#b7a7ff)}
+.brand{font-size:26px;letter-spacing:1.8px;margin-bottom:30px}
+.brand:after{content:"BUSINESS WORKSPACE";font:600 9px Outfit,sans-serif;letter-spacing:2px;color:#8c9b8e;margin-right:auto;align-self:center}
+h1{font-size:clamp(27px,4vw,36px);letter-spacing:-.6px}
+p,.hint{font-size:12px;color:var(--muted)}
+#auth,#setup{max-width:570px;margin:0 auto;padding:12px 0 5px}
+#auth h1,#setup h1{margin-bottom:6px}
+#auth>p,#setup>p{margin-bottom:25px}
+.field{margin:16px 0}
+label{font-size:12px;font-weight:700}
+input,select{height:52px;background:#f9fbf6;border:1px solid var(--line);border-radius:13px;font-size:14px}
+input:focus,select:focus{outline:none;border-color:#9fc77c;box-shadow:0 0 0 4px #d7ff7033}
+.pass-wrap{gap:8px}
+.eye-btn{height:52px;flex:0 0 52px;border-radius:13px;background:#edf3e9}
+.row{gap:10px;margin-top:20px}
+.row button{min-height:51px}
+#auth .row button{flex:1}
+button{min-height:46px;border-radius:13px;padding:12px 18px;font-size:12px}
+button.secondary{background:#edf2e9;color:var(--deep);border:1px solid #dce6d9}
+#dash{padding-top:4px}
+#dash h1{margin:4px 0 8px}
+#shopLink{display:block;background:#f1f5ed;border:1px solid #e1eadd;border-radius:14px;padding:13px 15px;color:#486044;font-size:11px;overflow-wrap:anywhere}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:22px 0}
+.stat{min-height:120px;border:1px solid #e3ebdf;border-radius:19px;padding:18px;background:linear-gradient(145deg,#f8fbf4,#edf4e8);position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;left:-22px;bottom:-36px;background:#d7ff7040}
+.stat:nth-child(2){background:linear-gradient(145deg,#f8f7ff,#efedff);border-color:#e6e1fa}
+.stat:nth-child(2):after{background:#b8a8ff35}
+.stat:nth-child(3){background:linear-gradient(145deg,#fff9f3,#fff0e4);border-color:#f4e6d8}
+.stat:nth-child(3):after{background:#ffbd8d35}
+.stat b{font:800 31px Outfit;color:var(--deep);margin-bottom:12px}
+.stat span{font-size:11px;color:#6e7d71;font-weight:600}
+#dash>.row{margin:16px 0 27px}
+#dash>.row button:first-child{background:var(--deep);color:white;box-shadow:0 5px 0 #091d16}
+#dash h3{font-size:17px;margin:0 0 13px;color:var(--deep)}
+#list{display:grid;gap:9px}
+#list>p{padding:24px;text-align:center;background:#f7f9f4;border:1px dashed #d7e1d4;border-radius:15px}
+.person{display:flex;gap:12px;align-items:center;padding:13px 15px;margin:0;border:1px solid #e6ece3;border-radius:16px;background:#fff;box-shadow:0 4px 15px #1b382008}
+.person> b{min-width:48px;height:48px;border-radius:14px;background:#edf5e2;color:var(--deep);font:700 16px Outfit}
+.person .info{font-size:13px;font-weight:700;color:#26392e}
+.person small{font-size:10px;color:#819087}
+.wa-link{font-size:11px;background:#e8f6eb;border-radius:20px;padding:7px 10px;text-decoration:none}
+#dash>button.secondary{margin-top:22px;min-width:120px}
+.msg{margin-top:12px;color:#58734d;font-size:12px}
+@media(max-width:620px){.wrap{padding:12px}.card{padding:19px 15px;border-radius:21px}.stats{gap:8px}.stat{min-height:105px;padding:13px}.stat b{font-size:27px}.stat span{font-size:10px}.brand:after{font-size:7px;letter-spacing:1px}.row button{flex:1;min-width:0}}
+@media(max-width:380px){.brand:after{display:none}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
 </style></head><body><main class="wrap"><section class="card"><div class="brand"><span>N</span>NOBTI</div><div id="auth"><h1>دخول صاحب المحل</h1><p>دخل اسم المستخدم وكلمة السر، أو أنشئ حساب جديد.</p><div class="field"><label>اسم المستخدم</label><input id="username" type="text" autocomplete="username" maxlength="24" placeholder="مثلاً: hassan123" dir="ltr"></div><div class="field"><label>كلمة السر</label><div class="pass-wrap"><input id="password" type="password" minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل"><button class="eye-btn" type="button" onclick="togglePassword('password',this)" aria-label="إظهار كلمة السر">◉</button></div></div><div id="confirmField" class="field"><label>تأكيد كلمة السر</label><div class="pass-wrap"><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="عاود كتب كلمة السر"><button class="eye-btn" type="button" onclick="togglePassword('confirmPassword',this)" aria-label="إظهار تأكيد كلمة السر">◉</button></div></div><div class="row"><button onclick="signIn()">دخول</button><button class="secondary" onclick="signUp()">إنشاء حساب</button></div><div id="authMsg" class="msg"></div></div>
 <div id="setup" class="hidden"><h1>إعداد المحل</h1><p>دخل معلومات المحل ديالك باش يتخلق الرابط الخاص بالزبناء.</p><div class="field"><label>اسم المحل</label><input id="shopName" placeholder="مثلاً: صالون حسن"></div><div class="field"><label>نوع النشاط</label><select id="kind"><option value="barbershop">حلاقة</option><option value="restaurant">مطعم</option><option value="cafe">مقهى</option><option value="clinic">عيادة</option><option value="other">نشاط آخر</option></select></div><button onclick="createShop()">حفظ المحل</button><div id="setupMsg" class="msg"></div></div>
 <div id="dash" class="hidden"><h1 id="heading">لوحة التسيير</h1><p id="shopLink"></p><div class="stats"><div class="stat"><b id="waiting">0</b><span>فالانتظار</span></div><div class="stat"><b id="serving">—</b><span>الدور الحالي</span></div><div class="stat"><b id="done">0</b><span>تكلفات الخدمة</span></div></div><div class="row"><button onclick="nextCustomer()">الزبون التالي ←</button><button class="secondary" onclick="loadQueue()">تحديث</button></div><h3>لائحة النوبة</h3><div id="list"></div><button class="secondary" onclick="logout()">خروج</button></div></section></main>
