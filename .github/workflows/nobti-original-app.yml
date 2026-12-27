@@ -35,17 +35,22 @@ jobs:
           DOCTOR_OUTPUT="$(npx expo-doctor 2>&1)"
           DOCTOR_STATUS=$?
           set -e
-          printf '%s\\n' "$DOCTOR_OUTPUT"
+          printf '%s\n' "$DOCTOR_OUTPUT"
           if [ "$DOCTOR_STATUS" -ne 0 ]; then
-            if printf '%s' "$DOCTOR_OUTPUT" | grep -Fq "Check for Expo SDK versions affected by Hermes V1 regressions" \\
-              && printf '%s' "$DOCTOR_OUTPUT" | grep -Fq "1 check failed" \\
-              && ! node -e "for (const p of ['react-native-worklets','react-native-reanimated']) { try { require.resolve(p); process.exit(0) } catch {} } process.exit(1)"; then
+            HERMES_ONLY=no
+            NO_WORKLETS=no
+            if printf '%s' "$DOCTOR_OUTPUT" | grep -Fq "Check for Expo SDK versions affected by Hermes V1 regressions" && printf '%s' "$DOCTOR_OUTPUT" | grep -Fq "1 check failed"; then
+              HERMES_ONLY=yes
+            fi
+            if ! node -e "for (const p of ['react-native-worklets','react-native-reanimated']) { try { require.resolve(p); process.exit(0) } catch {} } process.exit(1)"; then
+              NO_WORKLETS=yes
+            fi
+            if [ "$HERMES_ONLY" = "yes" ] && [ "$NO_WORKLETS" = "yes" ]; then
               echo "Accepted the SDK 56 Hermes V1 advisory: this app does not include worklets or reanimated."
             else
               exit "$DOCTOR_STATUS"
             fi
           fi
-
   android-preview:
     needs: validate
     runs-on: ubuntu-latest
