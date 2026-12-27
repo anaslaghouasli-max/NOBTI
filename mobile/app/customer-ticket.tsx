@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { supabase } from "../lib/supabase";
+import { registerQueuePushToken } from "../lib/push-notifications";
 
 const GREEN="#102a22",LIME="#d7ff70";
 type Ticket={ticket_number:number;status:string;people_ahead:number;estimated_wait_minutes:number};
@@ -45,6 +46,7 @@ export default function CustomerTicket(){
 
  useEffect(()=>{
   if(!token)return;
+  registerQueuePushToken(token, false).catch(error=>console.warn("NOBTI push token refresh failed", error));
   refresh(token);
   const timer=setInterval(()=>refresh(token),10000);
   return()=>clearInterval(timer);
@@ -68,6 +70,7 @@ export default function CustomerTicket(){
     if(consentError)setMessage("النوبة تسجلات، ولكن تعذر حفظ اختيار WhatsApp.");
    }
    await refresh(String(newToken));
+   try { await registerQueuePushToken(String(newToken), true); } catch (pushError) { console.warn("NOBTI push registration failed", pushError); }
   }catch(e){setMessage(e instanceof Error?e.message:"وقع خطأ، عاود المحاولة.");}
   finally{setBusy(false);}
  }
