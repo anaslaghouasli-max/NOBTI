@@ -60,6 +60,8 @@ jobs:
       - name: Generate native Android project
         run: npx expo prebuild --platform android --no-install --non-interactive
       - name: Build release APK
+        env:
+          CXXFLAGS: '-DWORKLETS_STABLE_API_TARGET=\\"0.14.0\\"'
         run: cd android && ./gradlew assembleRelease --no-daemon
       - name: Sign preview APK with debug certificate
         shell: bash
