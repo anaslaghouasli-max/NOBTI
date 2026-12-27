@@ -27,7 +27,7 @@ The approved WhatsApp template must have two body variables, in order:
 Suggested Arabic template:
 `مرحبا {{1}}، وصل دورك الآن في {{2}}. المرجو التوجه للمحل.`
 
-The customer must provide an international phone number (Morocco: +212...). The customer should consent to WhatsApp notifications when submitting their number. Do not send free-form business-initiated messages; use an approved template.
+The customer must provide an international phone number (Morocco: +212...). The customer must tick the WhatsApp consent checkbox on the ticket form. Consent is stored against the unguessable ticket token; the Edge Function will not send if consent is absent. Do not send free-form business-initiated messages; use an approved template.
 
 ## Important deployment boundary
 GitHub/Vercel deployment does not deploy Supabase SQL migrations or Edge Functions. Those two Supabase steps and Meta credentials must be configured in the Supabase/Meta dashboards before real WhatsApp delivery can work. Never put the WhatsApp access token or Supabase service-role key in frontend code.
