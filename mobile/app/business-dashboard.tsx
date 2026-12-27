@@ -65,7 +65,14 @@ export default function BusinessDashboard() {
       const current=rows.find(x=>x.status==="serving");
       if(current){const {error:e}=await supabase.from("queue_entries").update({status:"done"}).eq("id",current.id).eq("shop_id",shop.id);if(e)throw e;}
       const next=rows.find(x=>x.status==="waiting");
-      if(next){const {error:e}=await supabase.from("queue_entries").update({status:"serving"}).eq("id",next.id).eq("shop_id",shop.id);if(e)throw e;}
+      if(next){
+        const {error:e}=await supabase.from("queue_entries").update({status:"serving"}).eq("id",next.id).eq("shop_id",shop.id);
+        if(e)throw e;
+        const {error:notificationError}=await supabase.functions.invoke("notify-next-customer",{body:{queue_entry_id:next.id}});
+        await load();
+        if(notificationError)setError("تبدل الدور، ولكن تعذر إرسال الإشعار للزبون. تحقق من اتصال الإنترنت.");
+        return;
+      }
       await load();
     }catch(e){setError(e instanceof Error?e.message:"ما قدرناش نبدلو الدور.");}
     finally{setBusy(false);}
