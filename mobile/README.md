@@ -1,28 +1,31 @@
 # NOBTI Mobile
 
-A single NOBTI app for customers and business owners, built with Expo / React Native.
+One NOBTI app for customers and business owners, built with Expo / React Native.
 
 ## Product decisions
 - One app for Android and iOS.
-- Shared NOBTI identity: forest green `#102a22`, lime `#d7ff70`, warm neutral backgrounds.
+- Existing identity: forest green `#102a22`, lime `#d7ff70`, warm neutral backgrounds.
 - Two role spaces: Customer and Business.
 - Customers can continue through a shop QR link without creating an account.
-- Existing website and Supabase project remain active during the migration.
+- Existing website and Supabase project remain active during migration.
 
 ## Current scaffold
-- Expo Router navigation.
-- Role-selection home screen.
-- Customer and Business entry screens (UI placeholders only).
+- Expo Router navigation and role-selection home screen.
+- Customer entry screen (QR/search UI is still a placeholder).
+- Business login/sign-up uses the existing `username@nobti.local` Supabase Auth convention.
+- Business queue dashboard reads existing `shops` and `queue_entries` tables, supports next-customer progression, pull-to-refresh and realtime updates when enabled.
 
-## Next implementation steps
-1. Connect the existing Supabase project with a public publishable key via app configuration (never embed a service-role key).
-2. Build business sign-in/sign-up using the existing username convention and preserve existing accounts.
-3. Implement customer QR scanning and deep links to the existing `client.html?shop=<slug>` shop flow, then replace the web view with native queue registration/tracking.
-4. Implement the business queue screen against the existing `shops` and `queue_entries` schema and existing RLS policies.
-5. Add push notifications only after the queue state flow and device-token security are designed and tested.
-6. Test on real Android and iOS devices before store submission.
+## Environment
+Create `mobile/.env` from `mobile/.env.example` and fill in the existing Supabase project URL and public publishable key. Never put a service-role/secret key in the app.
 
 ## Run locally
-From this directory, install dependencies, then run `npm run start`.
+From `mobile/`, install dependencies and run `npm run start`.
 
-The scaffold is not yet connected to Supabase and is not a production build.
+## Next steps
+1. Test login and signup against current Supabase Auth settings.
+2. Implement shop creation for new business accounts.
+3. Build customer QR scanning, deep links and native ticket tracking.
+4. Add push notifications after device-token security is designed and tested.
+5. Test on real Android and iOS devices before store submission.
+
+The mobile scaffold is not yet a production build or store-ready app.
