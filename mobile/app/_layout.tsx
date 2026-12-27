@@ -4,7 +4,7 @@ import { StatusBar } from "expo-status-bar";
 export default function RootLayout() {
   return (
     <>
-      <StatusBar style="dark" backgroundColor="#f2f4ed" />
+      <StatusBar style="dark" />
       <Stack
         screenOptions={{
           headerShown: false,
