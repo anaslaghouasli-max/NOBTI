@@ -49,7 +49,7 @@ export default function BusinessDashboard() {
     if(!name){setError("دخل اسم المحل باش نكملو.");return;}
     setBusy(true);setError("");
     try{
-      const slug=name.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.random().toString(36).slice(2,6);
+      const slug=name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.random().toString(36).slice(2,6);
       const {data,error:createError}=await supabase.from("shops").insert({owner_id:userId,name,slug,business_type:businessType}).select("id,name,slug,business_type").single();
       if(createError)throw createError;
       setShop(data as Shop);setRows([]);
