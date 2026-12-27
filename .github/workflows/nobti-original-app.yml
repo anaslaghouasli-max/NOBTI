@@ -1,0 +1,73 @@
+name: NOBTI original website app
+
+on:
+  push:
+    branches: [feature/original-webview-app]
+    paths:
+      - "mobile/**"
+      - ".github/workflows/nobti-original-app.yml"
+  pull_request:
+    paths:
+      - "mobile/**"
+      - ".github/workflows/nobti-original-app.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check Expo dependencies
+        run: npx expo install --check
+      - name: TypeScript
+        run: npm run typecheck
+      - name: Expo Doctor
+        run: npx expo-doctor
+
+  android-preview:
+    needs: validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Generate Android project
+        run: npx expo prebuild --platform android --no-install --non-interactive
+      - name: Build APK
+        run: cd android && ./gradlew assembleRelease --no-daemon
+      - name: Sign preview APK
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          APK="$(find android/app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' | head -1)"
+          test -n "$APK"
+          OUT="android/app/build/outputs/apk/release/NOBTI-original-preview.apk"
+          "$BUILD_TOOLS/zipalign" -f -v 4 "$APK" "$OUT"
+          "$BUILD_TOOLS/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android --key-pass pass:android --out "$OUT" "$OUT"
+          "$BUILD_TOOLS/apksigner" verify "$OUT"
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOBTI-original-Android-preview
+          path: mobile/android/app/build/outputs/apk/release/NOBTI-original-preview.apk
+          retention-days: 14
