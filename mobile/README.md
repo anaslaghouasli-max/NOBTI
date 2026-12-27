@@ -19,17 +19,17 @@ One NOBTI app for customers and business owners, built with Expo / React Native.
 - Business queue dashboard reads existing `shops` and `queue_entries` tables, supports next-customer progression and pull-to-refresh. Realtime updates work when the Supabase Realtime publication includes `queue_entries`.
 
 ## Environment
-Create `mobile/.env` from `mobile/.env.example` and fill in the existing Supabase project URL and public publishable key. Never put a service-role/secret key in the app. `.env` is ignored by Git.
+The existing Supabase project URL and public publishable key are configured as safe client defaults in `lib/supabase.ts`. Optional `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` values in `mobile/.env` can override them. Never put a service-role/secret key in the app. `.env` is ignored by Git.
 
 ## Run locally
 From `mobile/`, install dependencies and run `npm run start`. Then run `npx expo install --check`, `npx expo-doctor` and `npm run typecheck` to validate the project.
 
 ## Remaining before release
-1. Run dependency install, Expo Doctor and TypeScript checks.
+1. Complete dependency compatibility and TypeScript checks in GitHub Actions.
 2. Test existing business login, signup and shop creation against current Supabase Auth/RLS settings.
 3. Verify the customer RPC flow against a real active shop and test inactive-shop rejection.
 4. Add push notifications after device-token security is designed and tested.
-5. Add app icons, splash screen, EAS build configuration, and test Android/iOS builds on real devices.
+5. Add final app icon and splash assets, then build an Android preview APK with `eas build --platform android --profile preview` and test it on real devices. The `eas.json` preview profile is configured; an Expo account login is still required to start the cloud build.
 6. Prepare Google Play and Apple App Store privacy and listing requirements.
 
 The app source is under active development; it is not yet a compiled APK/IPA or store-ready release.
