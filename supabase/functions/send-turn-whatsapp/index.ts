@@ -34,7 +34,7 @@ Deno.serve(async (req: Request) => {
 
     const { data: entry, error: entryError } = await userClient
       .from("queue_entries")
-      .select("id, shop_id, customer_name, phone, status, shops!inner(owner_id,name)")
+      .select("id, shop_id, customer_name, phone, whatsapp_opt_in, status, shops!inner(owner_id,name)")
       .eq("id", entryId)
       .eq("status", "serving")
       .eq("shops.owner_id", userData.user.id)
@@ -43,6 +43,7 @@ Deno.serve(async (req: Request) => {
     if (entryError) return reply({ error: entryError.message }, 400);
     if (!entry) return reply({ error: "Serving ticket not found or not owned by this account" }, 404);
     if (!entry.phone) return reply({ sent: false, reason: "no_phone" }, 200);
+    if (!entry.whatsapp_opt_in) return reply({ sent: false, reason: "customer_not_opted_in" }, 200);
 
     const token = Deno.env.get("WHATSAPP_ACCESS_TOKEN");
     const phoneNumberId = Deno.env.get("WHATSAPP_PHONE_NUMBER_ID");
