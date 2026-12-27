@@ -32,7 +32,6 @@
         "NSCameraUsageDescription": "NOBTI يحتاج الكاميرا باش يسكانّي QR Code ديال المحلات."
       },
       "bundleIdentifier": "ma.nobti.mobile"
-    },
-    "newArchEnabled": false
+    }
   }
 }
