@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "NOBTI",
+    "slug": "nobti",
+    "scheme": "nobti",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#102a22"
+      }
+    },
+    "ios": {
+      "supportsTablet": true
+    }
+  }
+}
