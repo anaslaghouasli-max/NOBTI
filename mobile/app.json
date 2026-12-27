@@ -28,6 +28,11 @@
     "experiments": {
       "typedRoutes": true
     },
+    "extra": {
+      "eas": {
+        "projectId": "9bbd9209-2342-4d23-a3c8-ef35f1fb83d0"
+      }
+    },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#102a22"
