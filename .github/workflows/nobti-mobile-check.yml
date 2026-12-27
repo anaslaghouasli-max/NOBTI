@@ -1,5 +1,9 @@
 name: NOBTI mobile checks
 
+concurrency:
+  group: nobti-mobile-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [feature/mobile-app]
