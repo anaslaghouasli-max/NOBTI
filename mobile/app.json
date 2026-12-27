@@ -8,7 +8,6 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "icon": "./assets/nobti-icon.png",
-    "plugins": ["expo-router"],
     "android": {
       "package": "ma.nobti.original",
       "adaptiveIcon": {
