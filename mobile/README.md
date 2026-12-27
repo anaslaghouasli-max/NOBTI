@@ -19,7 +19,7 @@ One NOBTI app for customers and business owners, built with Expo / React Native.
 - Business queue dashboard reads existing `shops` and `queue_entries` tables, supports next-customer progression and pull-to-refresh. Realtime updates work when the Supabase Realtime publication includes `queue_entries`.
 
 ## Environment
-The existing Supabase project URL and public publishable key are configured as safe client defaults in `lib/supabase.ts`. Optional `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` values in `mobile/.env` can override them. Never put a service-role/secret key in the app. `.env` is ignored by Git.
+The existing Supabase project URL and public publishable key are configured as safe client defaults in `lib/supabase.ts`. Optional `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` values in `mobile/.env` can override them. Never put a service-role/secret key in the app. `.env` is ignored by Git.
 
 ## Run locally
 From `mobile/`, install dependencies and run `npm run start`. Then run `npx expo install --check`, `npx expo-doctor` and `npm run typecheck` to validate the project.
