@@ -61,9 +61,17 @@ jobs:
           mkdir -p "$HOME/.android"
           keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
           BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
-          "$BUILD_TOOLS/zipalign" -f -v 4 android/app/build/outputs/apk/release/app-release-unsigned.apk android/app/build/outputs/apk/release/NOBTI-preview-aligned.apk
-          "$BUILD_TOOLS/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android --key-pass pass:android --out android/app/build/outputs/apk/release/NOBTI-preview.apk android/app/build/outputs/apk/release/NOBTI-preview-aligned.apk
-          "$BUILD_TOOLS/apksigner" verify android/app/build/outputs/apk/release/NOBTI-preview.apk
+          APK="$(find android/app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' | head -1)"
+          test -n "$APK"
+          ALIGNED="android/app/build/outputs/apk/release/NOBTI-preview-aligned.apk"
+          OUT="android/app/build/outputs/apk/release/NOBTI-preview.apk"
+          "$BUILD_TOOLS/zipalign" -f -v 4 "$APK" "$ALIGNED"
+          if "$BUILD_TOOLS/apksigner" verify "$ALIGNED" >/dev/null 2>&1; then
+            cp "$ALIGNED" "$OUT"
+          else
+            "$BUILD_TOOLS/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android --key-pass pass:android --out "$OUT" "$ALIGNED"
+          fi
+          "$BUILD_TOOLS/apksigner" verify "$OUT"
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
