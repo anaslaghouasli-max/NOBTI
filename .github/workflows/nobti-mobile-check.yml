@@ -30,3 +30,44 @@ jobs:
         run: npx expo install --check
       - name: TypeScript check
         run: npm run typecheck
+      - name: Expo Doctor
+        run: npx expo-doctor
+
+  android-preview:
+    needs: validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Generate native Android project
+        run: npx expo prebuild --platform android --no-install --non-interactive
+      - name: Build release APK
+        run: cd android && ./gradlew assembleRelease --no-daemon
+      - name: Sign preview APK with debug certificate
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          "$BUILD_TOOLS/zipalign" -f -v 4 android/app/build/outputs/apk/release/app-release-unsigned.apk android/app/build/outputs/apk/release/NOBTI-preview-aligned.apk
+          "$BUILD_TOOLS/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android --key-pass pass:android --out android/app/build/outputs/apk/release/NOBTI-preview.apk android/app/build/outputs/apk/release/NOBTI-preview-aligned.apk
+          "$BUILD_TOOLS/apksigner" verify android/app/build/outputs/apk/release/NOBTI-preview.apk
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOBTI-Android-preview
+          path: mobile/android/app/build/outputs/apk/release/NOBTI-preview.apk
+          if-no-files-found: error
+          retention-days: 14
