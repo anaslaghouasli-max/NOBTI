@@ -1,7 +1,7 @@
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const GREEN="#102a22",LIME="#d7ff70";
@@ -34,7 +34,7 @@ export default function CustomerEntry(){
    <View style={styles.cameraWrap}><CameraView style={StyleSheet.absoluteFill} facing="back" barcodeScannerSettings={{barcodeTypes:["qr"]}} onBarcodeScanned={handled?undefined:({data})=>{setHandled(true);openShop(data);}}/><View pointerEvents="none" style={styles.scanOverlay}><View style={styles.scanFrame}/><Text style={styles.scanHint}>وجه الكاميرا نحو QR ديال المحل</Text></View>{error?<View style={styles.scanErrorBox}><Text style={styles.scanErrorText}>{error}</Text><Pressable onPress={()=>{setError("");setHandled(false);}} style={styles.retryButton}><Text style={styles.retryText}>عاود المحاولة</Text></Pressable></View>:null}</View>}
   </SafeAreaView>;
  }
- return <SafeAreaView style={styles.safe}><View style={styles.container}>
+ return <SafeAreaView style={styles.safe}><KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==="ios"?"padding":"height"}><ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
   <Pressable onPress={()=>router.back()} style={styles.backWrap}><Text style={styles.back}>رجوع ←</Text></Pressable>
   <View style={styles.brandMark}><Text style={styles.brandN}>N</Text></View><Text style={styles.brand}>NOBTI</Text><Text style={styles.kicker}>CUSTOMER SPACE</Text>
   <Text style={styles.title}>خد نوبتك بلا انتظار واقف</Text><Text style={styles.copy}>سكانّي QR Code ديال المحل باش تاخد رقمك وتتبع الدور ديالك من تليفونك.</Text>
@@ -44,10 +44,10 @@ export default function CustomerEntry(){
    <Pressable style={styles.manualButton} onPress={()=>openShop(manual)}><Text style={styles.manualButtonText}>متابعة</Text></Pressable>
   </View>
   <Text style={styles.foot}>ما محتاجش تنشئ حساب باش تاخد نوبتك.</Text>
- </View></SafeAreaView>;
+ </ScrollView></KeyboardAvoidingView></SafeAreaView>;
 }
 const styles=StyleSheet.create({
- safe:{flex:1,backgroundColor:"#f2f4ed"},container:{flex:1,padding:23,maxWidth:560,width:"100%",alignSelf:"center"},
+ safe:{flex:1,backgroundColor:"#f2f4ed"},container:{flexGrow:1,padding:23,paddingBottom:35,maxWidth:560,width:"100%",alignSelf:"center"},
  backWrap:{alignSelf:"flex-start",marginBottom:20},back:{color:"#58704f",fontSize:12,fontWeight:"800"},
  brandMark:{width:48,height:48,borderRadius:15,backgroundColor:GREEN,alignItems:"center",justifyContent:"center",marginTop:15},brandN:{color:LIME,fontSize:26,fontWeight:"900"},brand:{color:GREEN,fontSize:24,fontWeight:"900",letterSpacing:1.8,marginTop:8},
  kicker:{color:"#82927e",fontSize:9,fontWeight:"900",letterSpacing:2,marginTop:25},title:{color:GREEN,fontSize:27,fontWeight:"900",textAlign:"right",marginTop:9},copy:{color:"#78847b",fontSize:12,lineHeight:23,textAlign:"right",marginTop:9,marginBottom:25},
