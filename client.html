@@ -87,6 +87,17 @@ input{min-height:52px;border:1px solid #dfe8dc;border-radius:14px;background:#fb
 #state{font-weight:700;font-size:15px}
 .msg{margin-top:12px}
 @media(max-width:540px){.customer-banner{grid-template-columns:1fr;padding:17px}.customer-banner img{height:125px;order:-1}.card{padding:20px 16px}.wrap{padding:12px}}
+
+/* Consistent tactile button feedback + clear ready state */
+button{position:relative;overflow:hidden;isolation:isolate;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,filter .2s ease}
+button:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.035);box-shadow:0 8px 20px #102a2220}
+button:not(:disabled):active{transform:translateY(1px) scale(.99)}
+button:not(:disabled)::after{content:"";position:absolute;inset:-120% auto -120% -45%;width:35%;background:linear-gradient(90deg,transparent,#ffffff80,transparent);transform:skewX(-22deg);transition:left .55s ease;z-index:-1;pointer-events:none}
+button:not(:disabled):hover::after{left:125%}
+#join.ready{background:#ffcf24!important;color:#26372e!important;box-shadow:0 6px 0 #d5a800,0 0 0 4px #ffcf2426!important;animation:joinReadyPulse .42s ease-out}
+#join:disabled{background:#dce3d9!important;color:#88948a!important;box-shadow:none!important;animation:none}
+@keyframes joinReadyPulse{0%{transform:scale(.97);box-shadow:0 0 0 0 #ffcf2460}70%{transform:scale(1.025);box-shadow:0 0 0 9px #ffcf2400}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){button,#join.ready{transition:none;animation:none}}
 </style></head><body><main class="wrap"><section class="card"><div class="brand"><span>N</span>NOBTI</div><div class="customer-banner"><div><h2>نوبتك قريبة… بلا انتظار طويل</h2><p>سجّل رقمك، تابع دورك من تليفونك، وخليك مرتاح حتى يجي وقتك.</p></div><img src="https://images.unsplash.com/photo-1523206489230-c012c64b2b48?auto=format&fit=crop&w=700&q=82" alt="زبون يستعمل هاتفه"></div><small>بوابة الزبون</small><h1>خد نوبتك وكمّل نهارك.</h1><p id="shopInfo">دخل معلوماتك باش تسجل فالنوبة.</p><div id="form"><div class="field"><label>الاسم</label><input id="name" maxlength="60" placeholder="الاسم ديالك"></div><div class="field"><label>الهاتف (اختياري)</label><div class="phone-wrap"><span class="phone-prefix">+212</span><input id="phone" name="phone-local" type="tel" inputmode="numeric" autocomplete="off" autocapitalize="off" maxlength="9" pattern="[67][0-9]{8}" placeholder="6XXXXXXXX"></div></div><label style="display:flex;gap:9px;align-items:center;font-size:13px"><input id="waConsent" type="checkbox" style="width:auto"> كنوافق يتواصل معايا المحل عبر WhatsApp ملي يوصل دوري.</label><button id="join" onclick="joinQueue()" disabled>سجّل النوبة</button></div><div id="ticket" class="ticket hidden"><div>رقم النوبة ديالك</div><div class="number" id="num">—</div><div id="state">تسجلات النوبة.</div><div id="ahead" style="margin-top:10px"></div><div id="estimate" style="margin-top:6px;font-size:13px;color:#dce8ce"></div></div><div class="msg" id="msg"></div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script>
 const db=window.supabase.createClient(window.NOBTI_SUPABASE_URL,window.NOBTI_SUPABASE_ANON_KEY);
