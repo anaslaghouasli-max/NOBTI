@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
 import QRCode from "react-native-qrcode-svg";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { supabase } from "../lib/supabase";
@@ -88,8 +88,8 @@ export default function BusinessDashboard() {
   if(loading)return <SafeAreaView style={styles.safe}><View style={styles.center}><ActivityIndicator color={GREEN}/><Text style={styles.loadingText}>كنوجدو فضاء المحل...</Text></View></SafeAreaView>;
 
   if(!shop)return(
-    <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.container}>
+    <SafeAreaView style={styles.safe}><KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==="ios"?"padding":"height"}>
+      <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
         <View style={styles.header}><Text style={styles.brand}>NOBTI</Text><Pressable onPress={logout} style={styles.logout}><Text style={styles.logoutText}>خروج</Text></Pressable></View>
         <View style={styles.hero}><Text style={styles.heroKicker}>مرحبا بك فـ NOBTI</Text><Text style={styles.heroTitle}>وجد فضاء المحل ديالك</Text><Text style={styles.heroCopy}>دخل المعلومات الأساسية باش نوجدو ليك رابط خاص بالزبناء.</Text></View>
         <View style={styles.setupCard}>
@@ -103,13 +103,13 @@ export default function BusinessDashboard() {
           <Pressable disabled={busy} onPress={createShop} style={styles.nextButton}>{busy?<ActivityIndicator color={GREEN}/>:<Text style={styles.nextText}>إنشاء فضاء المحل</Text>}</Pressable>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </KeyboardAvoidingView></SafeAreaView>
   );
 
   const waiting=rows.filter(x=>x.status==="waiting"),serving=rows.find(x=>x.status==="serving"),done=rows.filter(x=>x.status==="done");
   return(
-    <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.container} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={GREEN}/>}>
+    <SafeAreaView style={styles.safe}><KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==="ios"?"padding":"height"}>
+      <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={GREEN}/>}>
         <View style={styles.header}><View><Text style={styles.brand}>NOBTI</Text><Text style={styles.sub}>BUSINESS WORKSPACE</Text></View><Pressable onPress={logout} style={styles.logout}><Text style={styles.logoutText}>خروج</Text></Pressable></View>
         <View style={styles.hero}><Text style={styles.heroKicker}>مرحبا بك</Text><Text style={styles.heroTitle}>{shop.name}</Text><Text style={styles.heroCopy}>ها هي حالة النوبة ديالك دابا.</Text></View>
         <View style={styles.qrCard}><Text style={styles.qrTitle}>QR ديال المحل</Text><Text style={styles.qrCopy}>خلي الزبون يسكانّي هاد الرمز من تطبيق NOBTI باش ياخد النوبة.</Text><View style={styles.qrFrame}><QRCode value={`nobti://customer?shop=${encodeURIComponent(shop.slug)}`} size={184} color={GREEN} backgroundColor="#fffefa" quietZone={10}/></View><Text style={styles.slugText}>رمز المحل: {shop.slug}</Text><Pressable onPress={shareShop} style={styles.shareButton}><Text style={styles.shareButtonText}>شارك رابط النوبة ↗</Text></Pressable></View>
@@ -120,7 +120,7 @@ export default function BusinessDashboard() {
         {rows.length===0?<View style={styles.empty}><Text style={styles.emptyTitle}>مازال ما تسجل حتى زبون</Text><Text style={styles.emptyCopy}>ملي شي زبون ياخد النوبة ديالو غادي تبان هنا.</Text></View>:rows.map(row=><View key={row.id} style={styles.person}><View style={styles.ticket}><Text style={styles.ticketText}>#{row.ticket_number}</Text></View><View style={styles.personInfo}><Text style={styles.personName}>{row.customer_name}</Text><Text style={styles.personStatus}>{({waiting:"كيتسنى",serving:"عليه الدور",done:"سالى",cancelled:"ملغي"} as Record<string,string>)[row.status]||row.status}</Text></View><View style={[styles.statusDot,row.status==="serving"?styles.dotActive:row.status==="done"?styles.dotDone:styles.dotWaiting]}/></View>)}
         <Text style={styles.pullHint}>جر الشاشة لتحت باش تحدث المعلومات</Text>
       </ScrollView>
-    </SafeAreaView>
+    </KeyboardAvoidingView></SafeAreaView>
   );
 }
 const styles=StyleSheet.create({
