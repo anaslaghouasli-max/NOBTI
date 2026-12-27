@@ -63,7 +63,31 @@ input:focus{border-color:#9fca78;box-shadow:0 0 0 4px #d7ff7033}
 #estimate{display:inline-block;background:#ffffff12;border:1px solid #ffffff1c;border-radius:30px;padding:8px 13px;margin-top:14px!important}
 .msg{margin-top:14px;font-size:12px}
 @media(max-width:520px){.wrap{padding:14px}.card{border-radius:24px;padding:22px 17px}.brand{margin-bottom:29px}#form{padding:17px}.brand:after{font-size:8px;letter-spacing:1px}}
-</style></head><body><main class="wrap"><section class="card"><div class="brand"><span>N</span>NOBTI</div><small>بوابة الزبون</small><h1>خد نوبتك وكمّل نهارك.</h1><p id="shopInfo">دخل معلوماتك باش تسجل فالنوبة.</p><div id="form"><div class="field"><label>الاسم</label><input id="name" maxlength="60" placeholder="الاسم ديالك"></div><div class="field"><label>الهاتف (اختياري)</label><div class="phone-wrap"><span class="phone-prefix">+212</span><input id="phone" name="phone-local" type="tel" inputmode="numeric" autocomplete="off" autocapitalize="off" maxlength="9" pattern="[67][0-9]{8}" placeholder="6XXXXXXXX"></div></div><label style="display:flex;gap:9px;align-items:center;font-size:13px"><input id="waConsent" type="checkbox" style="width:auto"> كنوافق يتواصل معايا المحل عبر WhatsApp ملي يوصل دوري.</label><button id="join" onclick="joinQueue()" disabled>سجّل النوبة</button></div><div id="ticket" class="ticket hidden"><div>رقم النوبة ديالك</div><div class="number" id="num">—</div><div id="state">تسجلات النوبة.</div><div id="ahead" style="margin-top:10px"></div><div id="estimate" style="margin-top:6px;font-size:13px;color:#dce8ce"></div></div><div class="msg" id="msg"></div></section></main>
+
+/* NOBTI customer experience refresh */
+body{background:radial-gradient(ellipse at 8% 8%,#d7ff7060,transparent 28%),radial-gradient(ellipse at 95% 85%,#c9d8ff55,transparent 30%),linear-gradient(145deg,#eef4e9,#f7f6ef 55%,#f0effb)}
+.wrap{max-width:720px;margin:clamp(14px,4vh,42px) auto;padding:16px}
+.card{border-radius:30px;border:1px solid #ffffffd9;box-shadow:0 28px 85px #102a2217;padding:clamp(20px,4vw,38px)}
+.brand{display:flex;align-items:center;gap:9px;letter-spacing:2px;color:#102a22;margin-bottom:18px}
+.brand span{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:15px;background:#102a22;color:#d7ff70;box-shadow:0 8px 20px #102a2228}
+.customer-banner{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:center;background:linear-gradient(120deg,#102a22,#244c38);color:white;border-radius:22px;padding:19px;margin:14px 0 23px;overflow:hidden}
+.customer-banner h2{font-size:19px;line-height:1.6;margin:0 0 5px}.customer-banner p{color:#d5e2d7;font-size:11px;margin:0;line-height:1.8}
+.customer-banner img{width:100%;height:112px;object-fit:cover;border-radius:15px;box-shadow:0 10px 24px #0003}
+h1{font-size:clamp(25px,4vw,33px);line-height:1.45;margin:12px 0 6px;color:#173629}
+#shopInfo{background:#f0f6e9;border:1px solid #e0ebd6;border-radius:13px;padding:11px 13px;color:#4f684b;font-size:12px}
+.field{margin:18px 0}label{font-size:13px;color:#33483a}
+input{min-height:52px;border:1px solid #dfe8dc;border-radius:14px;background:#fbfcf8;transition:border-color .2s,box-shadow .2s}
+.phone-wrap{border-color:#dfe8dc;border-radius:14px}
+.phone-prefix{background:#edf4e8;color:#244b34}
+#join{min-height:54px;border-radius:15px;background:#d7ff70;color:#183425;font-size:14px;box-shadow:0 6px 0 #b5d95c;transition:transform .2s,box-shadow .2s,background .2s}
+#join.ready{background:#ffcf24;box-shadow:0 6px 0 #d5a800}
+#join.ready:hover{transform:translateY(-2px);box-shadow:0 8px 0 #d5a800}
+.ticket{background:linear-gradient(145deg,#102a22,#1f4934);border:1px solid #345b42;border-radius:23px;padding:26px;box-shadow:0 18px 40px #102a222b}
+.number{font-size:clamp(58px,12vw,76px);color:#d7ff70}
+#state{font-weight:700;font-size:15px}
+.msg{margin-top:12px}
+@media(max-width:540px){.customer-banner{grid-template-columns:1fr;padding:17px}.customer-banner img{height:125px;order:-1}.card{padding:20px 16px}.wrap{padding:12px}}
+</style></head><body><main class="wrap"><section class="card"><div class="brand"><span>N</span>NOBTI</div><div class="customer-banner"><div><h2>نوبتك قريبة… بلا انتظار طويل</h2><p>سجّل رقمك، تابع دورك من تليفونك، وخليك مرتاح حتى يجي وقتك.</p></div><img src="https://images.unsplash.com/photo-1523206489230-c012c64b2b48?auto=format&fit=crop&w=700&q=82" alt="زبون يستعمل هاتفه"></div><small>بوابة الزبون</small><h1>خد نوبتك وكمّل نهارك.</h1><p id="shopInfo">دخل معلوماتك باش تسجل فالنوبة.</p><div id="form"><div class="field"><label>الاسم</label><input id="name" maxlength="60" placeholder="الاسم ديالك"></div><div class="field"><label>الهاتف (اختياري)</label><div class="phone-wrap"><span class="phone-prefix">+212</span><input id="phone" name="phone-local" type="tel" inputmode="numeric" autocomplete="off" autocapitalize="off" maxlength="9" pattern="[67][0-9]{8}" placeholder="6XXXXXXXX"></div></div><label style="display:flex;gap:9px;align-items:center;font-size:13px"><input id="waConsent" type="checkbox" style="width:auto"> كنوافق يتواصل معايا المحل عبر WhatsApp ملي يوصل دوري.</label><button id="join" onclick="joinQueue()" disabled>سجّل النوبة</button></div><div id="ticket" class="ticket hidden"><div>رقم النوبة ديالك</div><div class="number" id="num">—</div><div id="state">تسجلات النوبة.</div><div id="ahead" style="margin-top:10px"></div><div id="estimate" style="margin-top:6px;font-size:13px;color:#dce8ce"></div></div><div class="msg" id="msg"></div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script>
 const db=window.supabase.createClient(window.NOBTI_SUPABASE_URL,window.NOBTI_SUPABASE_ANON_KEY);
 const slug=new URLSearchParams(location.search).get('shop');const key='nobti_ticket_'+(slug||'none');let token=localStorage.getItem(key);
