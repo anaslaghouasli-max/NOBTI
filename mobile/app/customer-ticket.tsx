@@ -11,7 +11,7 @@ function rowOf(value:any):any{return Array.isArray(value)?(value[0]||{}):(value|
 function normalizePhone(value:string):string{
  const digits=value.replace(/\D/g,"");
  if(!digits)return "";
- if(!/^[67]\\d{8}$/.test(digits))throw new Error("دخل 9 أرقام بعد +212، بحال 612888251.");
+ if(!/^[67]\d{8}$/.test(digits))throw new Error("دخل 9 أرقام بعد +212، بحال 612888251.");
  return "+212"+digits;
 }
 export default function CustomerTicket(){
