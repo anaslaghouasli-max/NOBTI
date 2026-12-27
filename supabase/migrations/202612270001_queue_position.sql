@@ -21,9 +21,7 @@ $function$;
 revoke all on function public.set_ticket_whatsapp_optin(text, boolean) from public;
 grant execute on function public.set_ticket_whatsapp_optin(text, boolean) to anon, authenticated;
 
--- NOBTI: safe public queue position lookup by unguessable ticket token.
--- Run this migration in Supabase SQL Editor after the existing shops/queue_entries tables exist.
-
+-- Safe public queue position lookup by unguessable ticket token.
 create or replace function public.get_ticket_position(p_token text)
 returns table (
   ticket_number integer,
@@ -34,7 +32,7 @@ returns table (
 language sql
 security definer
 set search_path = public
-as $function$$
+as $function$
   select
     q.ticket_number,
     q.status::text,
@@ -89,7 +87,7 @@ as $function$$
   join public.shops s on s.id = q.shop_id
   where q.public_token = p_token
   limit 1;
-$$;
+$function$;
 
 revoke all on function public.get_ticket_position(text) from public;
 grant execute on function public.get_ticket_position(text) to anon, authenticated;
