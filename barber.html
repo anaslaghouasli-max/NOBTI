@@ -82,6 +82,42 @@ button.secondary{background:#edf2e9;color:var(--deep);border:1px solid #dce6d9}
 .msg{margin-top:12px;color:#58734d;font-size:12px}
 @media(max-width:620px){.wrap{padding:12px}.card{padding:19px 15px;border-radius:21px}.stats{gap:8px}.stat{min-height:105px;padding:13px}.stat b{font-size:27px}.stat span{font-size:10px}.brand:after{font-size:7px;letter-spacing:1px}.row button{flex:1;min-width:0}}
 @media(max-width:380px){.brand:after{display:none}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+
+/* NOBTI owner dashboard — richer green & lime workspace, no logo changes */
+body{background:radial-gradient(ellipse at 8% 0%,#d7ff7040 0,transparent 28%),linear-gradient(145deg,#e8efe4 0%,#f4f5ed 52%,#e5eddf 100%)}
+.wrap{max-width:1080px;padding-top:clamp(20px,5vh,52px)}
+.card{border:1px solid #ffffffd9;border-radius:28px;box-shadow:0 26px 75px #102a2215}
+.card:first-child:before{background:linear-gradient(90deg,#102a22 0%,#4b7653 42%,#d7ff70 100%)}
+#auth,#setup{max-width:610px;padding:clamp(14px,3vw,28px) 0}
+#auth h1,#setup h1,#dash h1{font-size:clamp(28px,4.5vw,38px);letter-spacing:-.7px}
+#auth>p,#setup>p{font-size:13px;line-height:1.9}
+#shopLink{background:linear-gradient(110deg,#f0f6e9,#f8faef);border-color:#dce9d1;color:#35553d;font-size:12px;line-height:1.8}
+.stats{gap:15px;margin:25px 0}
+.stat{min-height:132px;padding:21px;border-radius:21px;background:linear-gradient(145deg,#f8fcef,#eaf4df);border-color:#dce9d2;box-shadow:0 10px 25px #243c1c0a}
+.stat:nth-child(2){background:linear-gradient(145deg,#f5f9ee,#e1efd4);border-color:#d7e7c9}
+.stat:nth-child(3){background:linear-gradient(145deg,#fbfced,#eff4d7);border-color:#e5eac8}
+.stat b{font-size:35px;color:#183a2b}
+.stat span{font-size:12px;color:#536b56}
+#dash>.row{gap:12px;margin:20px 0 30px}
+#dash>.row button{min-height:54px;border-radius:15px;font-size:13px;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+#dash>.row button:first-child{background:#173b2b;color:#f5ffe7;box-shadow:0 5px 0 #0c281c}
+#dash>.row button:first-child:hover{background:#214d36;transform:translateY(-2px);box-shadow:0 7px 0 #0c281c}
+#dash>.row button:first-child:active{transform:translateY(2px);box-shadow:0 2px 0 #0c281c}
+#dash>.row button.secondary{background:#e8f1df;color:#244632;border:1px solid #d6e4cc}
+#dash>.row button.secondary:hover{background:#dcebcf;transform:translateY(-2px)}
+#dash h3{font-size:19px;margin-bottom:16px}
+#list{gap:11px}
+.person{padding:15px 17px;border-radius:18px;border-color:#e1eadd;box-shadow:0 7px 20px #102a2209;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.person:hover{transform:translateY(-2px);border-color:#b8d18e;box-shadow:0 12px 25px #102a2210}
+.person> b{background:linear-gradient(145deg,#e8f6d9,#d7ff70);color:#173b2b}
+.person .info{font-size:14px}
+.person small{font-size:11px}
+.wa-link{background:#e5f5e7;color:#17633a;border:1px solid #d0ead5;padding:8px 12px}
+#dash>button.secondary{border-radius:13px;background:#edf2e9;color:#244632;border:1px solid #dce6d9}
+.msg{padding:8px 0}
+@media(max-width:620px){.stats{gap:9px}.stat{min-height:112px;padding:14px}.stat b{font-size:29px}.person{padding:12px}}
+@media(prefers-reduced-motion:reduce){.person,button{transition:none}}
+
 </style></head><body><main class="wrap"><section class="card"><div class="brand"><span>N</span>NOBTI</div><div id="auth"><h1>دخول صاحب المحل</h1><p>دخل اسم المستخدم وكلمة السر، أو أنشئ حساب جديد.</p><div class="field"><label>اسم المستخدم</label><input id="username" type="text" autocomplete="username" maxlength="24" placeholder="مثلاً: hassan123" dir="ltr"></div><div class="field"><label>كلمة السر</label><div class="pass-wrap"><input id="password" type="password" minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل"><button class="eye-btn" type="button" onclick="togglePassword('password',this)" aria-label="إظهار كلمة السر">◉</button></div></div><div id="confirmField" class="field"><label>تأكيد كلمة السر</label><div class="pass-wrap"><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="عاود كتب كلمة السر"><button class="eye-btn" type="button" onclick="togglePassword('confirmPassword',this)" aria-label="إظهار تأكيد كلمة السر">◉</button></div></div><div class="row"><button onclick="signIn()">دخول</button><button class="secondary" onclick="signUp()">إنشاء حساب</button></div><div id="authMsg" class="msg"></div></div>
 <div id="setup" class="hidden"><h1>إعداد المحل</h1><p>دخل معلومات المحل ديالك باش يتخلق الرابط الخاص بالزبناء.</p><div class="field"><label>اسم المحل</label><input id="shopName" placeholder="مثلاً: صالون حسن"></div><div class="field"><label>نوع النشاط</label><select id="kind"><option value="barbershop">حلاقة</option><option value="restaurant">مطعم</option><option value="cafe">مقهى</option><option value="clinic">عيادة</option><option value="other">نشاط آخر</option></select></div><button onclick="createShop()">حفظ المحل</button><div id="setupMsg" class="msg"></div></div>
 <div id="dash" class="hidden"><h1 id="heading">لوحة التسيير</h1><p id="shopLink"></p><div class="stats"><div class="stat"><b id="waiting">0</b><span>فالانتظار</span></div><div class="stat"><b id="serving">—</b><span>الدور الحالي</span></div><div class="stat"><b id="done">0</b><span>تكلفات الخدمة</span></div></div><div class="row"><button onclick="nextCustomer()">الزبون التالي ←</button><button class="secondary" onclick="loadQueue()">تحديث</button></div><h3>لائحة النوبة</h3><div id="list"></div><button class="secondary" onclick="logout()">خروج</button></div></section></main>
