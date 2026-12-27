@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "NOBTI",
+    "slug": "nobti-original",
+    "owner": "anqs_lag1",
+    "scheme": "nobti",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/nobti-icon.png",
+    "plugins": ["expo-router"],
+    "android": {
+      "package": "ma.nobti.original",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/nobti-icon.png",
+        "backgroundColor": "#050a07"
+      },
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "ios": {
+      "bundleIdentifier": "ma.nobti.original",
+      "supportsTablet": true
+    }
+  }
+}
