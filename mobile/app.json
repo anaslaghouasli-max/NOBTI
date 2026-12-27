@@ -2,6 +2,7 @@
   "expo": {
     "name": "NOBTI",
     "slug": "nobti",
+    "owner": "anqs_lag1",
     "scheme": "nobti",
     "version": "0.1.0",
     "orientation": "portrait",
