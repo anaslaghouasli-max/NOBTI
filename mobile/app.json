@@ -7,6 +7,7 @@
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "icon": "./assets/nobti-icon.png",
     "plugins": [
       "expo-router",
       [
@@ -35,12 +36,14 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#102a22"
+        "foregroundImage": "./assets/nobti-icon.png",
+        "backgroundColor": "#050a07"
       },
       "package": "ma.nobti.mobile",
       "softwareKeyboardLayoutMode": "resize"
     },
     "ios": {
+      "icon": "./assets/nobti-icon.png",
       "supportsTablet": true,
       "infoPlist": {
         "NSCameraUsageDescription": "NOBTI يحتاج الكاميرا باش يسكانّي QR Code ديال المحلات."
