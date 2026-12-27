@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createClient } from "@supabase/supabase-js";
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL || "https://eglogtewyuwkfxjcibjf.supabase.co";
-const supabaseKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_lHHcBCoa7bccnroGvwCW5Q_xiQYb41W";
+const supabaseKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_lHHcBCoa7bccnroGvwCW5Q_xiQYb41W";
 
 if (!supabaseUrl || !supabaseKey) {
   console.warn("NOBTI Supabase environment variables are missing. Add them to mobile/.env.");
