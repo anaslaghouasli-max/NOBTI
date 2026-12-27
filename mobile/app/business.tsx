@@ -42,8 +42,8 @@ export default function BusinessEntry() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==="ios"?"padding":undefined}>
-        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+      <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==="ios"?"padding":"height"}>
+        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
           <Pressable onPress={()=>router.back()} style={styles.back}><Text style={styles.backText}>رجوع ←</Text></Pressable>
           <View style={styles.brandRow}><View style={styles.brandMark}><Text style={styles.brandN}>N</Text></View><View><Text style={styles.brand}>NOBTI</Text><Text style={styles.brandSub}>BUSINESS SPACE</Text></View></View>
           <View style={styles.intro}><Text style={styles.kicker}>فضاء أصحاب المحلات</Text><Text style={styles.title}>{mode==="login"?"مرحبا بعودتك":"فتح حساب جديد"}</Text><Text style={styles.copy}>دخل لحسابك باش تسير النوبات ديال المحل ديالك من تليفونك.</Text></View>
