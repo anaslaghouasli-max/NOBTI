@@ -21,6 +21,44 @@ button:disabled{box-shadow:none}
 .ticket{background:linear-gradient(145deg,#102a22,#1e4535);border-radius:22px;padding:28px;box-shadow:0 15px 35px #102a2225}
 .number{font-size:72px;color:var(--green)}
 .msg{color:#58734d}
+
+/* NOBTI customer experience v2 */
+:root{--bg:#eef2e9;--paper:#fffefa;--ink:#17241e;--muted:#718078;--line:#e0e8de;--green:#d7ff70;--deep:#102a22;--mint:#e5f1df;--lav:#e9e5ff}
+body{min-height:100vh;background:linear-gradient(145deg,#e6eee2 0%,#f5f5ef 48%,#eeeaff 100%);position:relative}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(1px);pointer-events:none}
+body:before{width:340px;height:340px;top:-150px;right:-110px;background:#c9e7a955}
+body:after{width:280px;height:280px;bottom:-120px;left:-100px;background:#c8baff40}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(18px,5vh,52px) 18px}
+.card{border:1px solid #ffffffd9;border-radius:30px;padding:clamp(22px,5vw,42px);background:rgba(255,254,250,.94);box-shadow:0 28px 80px #1b382016;backdrop-filter:blur(14px)}
+.card:before{height:6px;background:linear-gradient(90deg,#d7ff70 0%,#a9e6ae 45%,#b8a8ff 100%)}
+.brand{font-size:26px;letter-spacing:1.8px;margin-bottom:38px}
+.brand:after{content:"QUEUE MADE SIMPLE";font:600 9px Outfit,sans-serif;letter-spacing:2px;color:#8c9b8e;margin-right:auto;align-self:center}
+body small{color:#849188;font-size:10px;letter-spacing:.4px}
+h1{font-size:clamp(30px,6vw,43px);letter-spacing:-.8px;max-width:540px;margin:13px 0 10px}
+#shopInfo{display:inline-flex;align-items:center;gap:7px;background:#edf5e8;color:#536b48;border:1px solid #dfebd7;border-radius:30px;padding:8px 13px;font-size:11px;margin:8px 0 24px}
+#shopInfo:before{content:"";width:7px;height:7px;border-radius:50%;background:#91c75a;box-shadow:0 0 0 4px #91c75a22}
+#form{background:#f8faf5;border:1px solid #e9eee5;border-radius:22px;padding:22px}
+.field{margin:0 0 17px}
+label{font-size:12px;font-weight:700;color:#405247;margin-bottom:8px}
+input{height:52px;font-size:14px;color:var(--ink)}
+input::placeholder{color:#a2aca3}
+input:focus{border-color:#9fca78;box-shadow:0 0 0 4px #d7ff7033}
+.phone-wrap{height:52px}
+.phone-prefix{font-size:14px;font-weight:700}
+#waConsent{width:17px;height:17px;accent-color:#315b40;flex:0 0 17px}
+#form>label{font-size:11px;line-height:1.8;color:#69786d;align-items:flex-start!important;margin-top:4px}
+#join{height:55px;margin-top:21px;font-size:14px;letter-spacing:.1px;background:var(--deep);color:white;box-shadow:0 6px 0 #091d16}
+#join.ready{background:var(--green);color:var(--deep);box-shadow:0 6px 0 #b6d65f}
+#join:disabled{background:#dce3d9;color:#88948a;opacity:1;box-shadow:none}
+.ticket{margin-top:22px;padding:28px 22px;background:linear-gradient(145deg,#102a22,#214b37);border:1px solid #ffffff1c;box-shadow:0 20px 40px #102a2225;position:relative;overflow:hidden}
+.ticket:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff16;border-radius:50%;top:-145px;left:-55px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05}
+.ticket>div:first-child{font-size:12px;color:#c6d8cb}
+.number{font-size:clamp(68px,15vw,88px);letter-spacing:-2px;text-shadow:0 5px 25px #d7ff7030}
+#state{font-size:14px;font-weight:700;color:#fff}
+#ahead{font-size:12px;color:#d5e5d8}
+#estimate{display:inline-block;background:#ffffff12;border:1px solid #ffffff1c;border-radius:30px;padding:8px 13px;margin-top:14px!important}
+.msg{margin-top:14px;font-size:12px}
+@media(max-width:520px){.wrap{padding:14px}.card{border-radius:24px;padding:22px 17px}.brand{margin-bottom:29px}#form{padding:17px}.brand:after{font-size:8px;letter-spacing:1px}}
 </style></head><body><main class="wrap"><section class="card"><div class="brand"><span>N</span>NOBTI</div><small>بوابة الزبون</small><h1>خد نوبتك وكمّل نهارك.</h1><p id="shopInfo">دخل معلوماتك باش تسجل فالنوبة.</p><div id="form"><div class="field"><label>الاسم</label><input id="name" maxlength="60" placeholder="الاسم ديالك"></div><div class="field"><label>الهاتف (اختياري)</label><div class="phone-wrap"><span class="phone-prefix">+212</span><input id="phone" name="phone-local" type="tel" inputmode="numeric" autocomplete="off" autocapitalize="off" maxlength="9" pattern="[67][0-9]{8}" placeholder="6XXXXXXXX"></div></div><label style="display:flex;gap:9px;align-items:center;font-size:13px"><input id="waConsent" type="checkbox" style="width:auto"> كنوافق يتواصل معايا المحل عبر WhatsApp ملي يوصل دوري.</label><button id="join" onclick="joinQueue()" disabled>سجّل النوبة</button></div><div id="ticket" class="ticket hidden"><div>رقم النوبة ديالك</div><div class="number" id="num">—</div><div id="state">تسجلات النوبة.</div><div id="ahead" style="margin-top:10px"></div><div id="estimate" style="margin-top:6px;font-size:13px;color:#dce8ce"></div></div><div class="msg" id="msg"></div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script>
 const db=window.supabase.createClient(window.NOBTI_SUPABASE_URL,window.NOBTI_SUPABASE_ANON_KEY);
