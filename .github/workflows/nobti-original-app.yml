@@ -63,7 +63,9 @@ jobs:
           test -n "$APK"
           OUT="android/app/build/outputs/apk/release/NOBTI-original-preview.apk"
           "$BUILD_TOOLS/zipalign" -f -v 4 "$APK" "$OUT"
-          "$BUILD_TOOLS/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android --key-pass pass:android --out "$OUT" "$OUT"
+          SIGNED="${OUT%.apk}-signed.apk"
+          "$BUILD_TOOLS/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android --key-pass pass:android --out "$SIGNED" "$OUT"
+          mv "$SIGNED" "$OUT"
           "$BUILD_TOOLS/apksigner" verify "$OUT"
       - name: Upload APK
         uses: actions/upload-artifact@v4
