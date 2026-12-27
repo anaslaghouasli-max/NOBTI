@@ -30,6 +30,34 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;ma
 footer{border-top:1px solid var(--line);margin-top:35px;padding:20px 0 5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8b968b;font-size:10px}footer a{color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.app{padding:16px 14px 25px}header{margin-bottom:18px}.status{display:none}.hero{grid-template-columns:1fr;padding:29px 22px;border-radius:24px;gap:30px}.title{font-size:42px}.preview{max-width:340px}.float-a{left:-7px}.float-b{right:-6px}.features{grid-template-columns:1fr}.feature{min-height:0;padding:19px}.feature-top{margin-bottom:14px}.feature .icon{flex:0 0 46px;margin:0}.feature p{margin-top:0}.section-head h2{font-size:20px}.section-head p{display:none}.bottom-cta{align-items:flex-start;flex-direction:column}.bottom-cta a{width:100%;text-align:center}.header-link{font-size:10px;padding:10px 12px}.brand b{font-size:23px}}
 @media(max-width:380px){.title{font-size:36px}.actions .btn{width:100%}.mock-window{padding:12px}}
+
+/* Premium feature cards */
+.features{gap:18px;align-items:stretch}
+.feature{min-height:255px;padding:23px 22px 19px;border:1px solid #dce6d8;border-radius:25px;background:linear-gradient(155deg,#fff 0%,#fbfcf7 58%,#f1f6e9 100%);box-shadow:0 12px 30px #102a2209;display:flex;flex-direction:column}
+.feature:before{width:190px;height:190px;left:-75px;bottom:-110px;background:radial-gradient(circle,#d7ff7060 0%,#d7ff7010 62%,transparent 72%)}
+.feature:after{content:attr(data-number);position:absolute;z-index:-1;left:17px;bottom:-27px;font:800 112px/1 Outfit,sans-serif;letter-spacing:-8px;color:#102a2207;pointer-events:none}
+.feature-top{margin-bottom:23px}
+.feature .icon{width:54px;height:54px;border-radius:18px;font-size:24px;background:linear-gradient(145deg,#eaffbd,#d7ff70);border:1px solid #d3ed9a;box-shadow:0 7px 16px #9dbb5a20}
+.feature:nth-child(2) .icon{background:linear-gradient(145deg,#eff8e9,#dcefe1);border-color:#d5e8d9}
+.feature:nth-child(3) .icon{background:linear-gradient(145deg,#f4f7d9,#e9efb9);border-color:#e4e9bc}
+.feature-step{font-size:9px;letter-spacing:1.1px;color:#63765b;background:#f4f7ef;border-color:#e4ebdf;padding:7px 11px}
+.feature b{font-size:16px;letter-spacing:-.2px;margin-bottom:9px}
+.feature p{font-size:12px;line-height:2;max-width:310px}
+.feature-visual{height:37px;display:flex;align-items:center;gap:6px;margin-top:16px}
+.feature-visual span{display:block;height:7px;border-radius:20px;background:#dfe8d9}
+.feature-visual span:nth-child(1){width:34px;background:#b8d889}
+.feature-visual span:nth-child(2){width:58px}
+.feature-visual span:nth-child(3){width:22px}
+.feature-visual em{font-style:normal;margin-right:auto;color:#6b805d;font:700 9px Outfit,sans-serif;letter-spacing:.5px}
+.feature:nth-child(2) .feature-visual span:nth-child(1){width:15px;height:15px;border-radius:50%;background:#d7ff70;box-shadow:0 0 0 4px #d7ff7030}
+.feature:nth-child(2) .feature-visual span:nth-child(2){width:86px;height:5px;background:linear-gradient(90deg,#a8ce72 65%,#e5ebdf 65%)}
+.feature:nth-child(2) .feature-visual span:nth-child(3){width:15px;height:15px;border-radius:50%;background:#e5ebdf}
+.feature:nth-child(3) .feature-visual span{height:22px;width:22px;border-radius:8px;background:#e8efdb}
+.feature:nth-child(3) .feature-visual span:nth-child(1){background:#d7ff70}
+.feature:nth-child(3) .feature-visual span:nth-child(2),.feature:nth-child(3) .feature-visual span:nth-child(3){width:42px}
+.feature-foot{margin-top:auto;padding-top:13px;border-top:1px solid #e9eee5;font-size:10px}
+.feature-foot i{width:21px;height:21px}
+@media(max-width:760px){.features{gap:12px}.feature{min-height:0;padding:19px 19px 16px}.feature-top{margin-bottom:16px}.feature-visual{margin-top:11px;height:29px}}
 </style></head>
 <body><div class="app">
 <header><div class="brand"><div class="symbol">N</div><div><b>NOBTI</b><small>نظّم الدور ديالك بسهولة</small></div></div><div class="header-right"><span class="status"><i class="dot"></i> تنظيم أسهل، انتظار أقل</span><a class="header-link" href="./barber.html">دخول المحلات ↗</a></div></header>
@@ -38,9 +66,9 @@ footer{border-top:1px solid var(--line);margin-top:35px;padding:20px 0 5px;displ
 <div class="preview"><div class="mock-window"><div class="mock-top"><span class="mock-brand">NOBTI</span><span class="mock-pill">● النوبة ديالك مسجلة</span></div><div class="mock-number"><small>رقم النوبة ديالك</small><strong>#024</strong><span>باقي غير شوية ويجي دورك</span></div><div class="mock-stats"><div class="mock-stat"><small>الناس اللي قبلك</small><b>03</b></div><div class="mock-stat"><small>الانتظار التقريبي</small><b>15 min</b></div></div></div><div class="floating float-a">✦ بلا طابور وبلا صداع</div><div class="floating float-b">دورك منظم ✓</div></div></section>
 <div class="trust-row"><span class="trust-line"></span> بسيط للزبون، عملي لمول المحل <span class="trust-line"></span></div>
 <section><div class="section-head"><div><small>كيفاش NOBTI كيساعدك؟</small><h2>كلشي منظم. بلا تعقيد.</h2></div><p>تجربة سهلة من أول استعمال</p></div><div class="features">
-<article class="feature"><div class="feature-top"><div class="icon">⌁</div><span class="feature-step">01 / ZBON</span></div><b>خد نوبتك من تليفونك</b><p>سكانّي QR ديال المحل، عمّر معلوماتك وخد رقمك فثواني بلا ما تبقى واقف فالصف.</p><div class="feature-foot"><i>✓</i> بلا تسجيل معقّد</div></article>
-<article class="feature"><div class="feature-top"><div class="icon">◷</div><span class="feature-step">02 / SUIVI</span></div><b>تبع الدور ديالك لحظة بلحظة</b><p>شوف شحال من واحد باقي قبلك، وتابع حالة النوبة ديالك والانتظار التقريبي.</p><div class="feature-foot"><i>↗</i> متابعة واضحة وسهلة</div></article>
-<article class="feature"><div class="feature-top"><div class="icon">▤</div><span class="feature-step">03 / MAHAL</span></div><b>نظّم خدمتك باحترافية</b><p>لوحة تسيير مرتبة باش تشوف الزبناء، تنظم الدور وتعرف شكون وصل وقتو.</p><div class="feature-foot"><i>✓</i> تحكم من مكان واحد</div></article>
+<article class="feature" data-number="01"><div class="feature-top"><div class="icon">⌁</div><span class="feature-step">01 / ZBON</span></div><b>خد نوبتك من تليفونك</b><p>سكانّي QR ديال المحل، عمّر معلوماتك وخد رقمك فثواني بلا ما تبقى واقف فالصف.</p><div class="feature-visual"><span></span><span></span><span></span><em>SCAN · JOIN</em></div><div class="feature-foot"><i>✓</i> بلا تسجيل معقّد</div></article>
+<article class="feature" data-number="02"><div class="feature-top"><div class="icon">◷</div><span class="feature-step">02 / SUIVI</span></div><b>تبع الدور ديالك لحظة بلحظة</b><p>شوف شحال من واحد باقي قبلك، وتابع حالة النوبة ديالك والانتظار التقريبي.</p><div class="feature-visual"><span></span><span></span><span></span><em>LIVE TRACK</em></div><div class="feature-foot"><i>↗</i> متابعة واضحة وسهلة</div></article>
+<article class="feature" data-number="03"><div class="feature-top"><div class="icon">▤</div><span class="feature-step">03 / MAHAL</span></div><b>نظّم خدمتك باحترافية</b><p>لوحة تسيير مرتبة باش تشوف الزبناء، تنظم الدور وتعرف شكون وصل وقتو.</p><div class="feature-visual"><span></span><span></span><span></span><em>CONTROL</em></div><div class="feature-foot"><i>✓</i> تحكم من مكان واحد</div></article>
 </div></section>
 <section class="bottom-cta"><div><b>عندك محل وباغي تنظّم الدور؟</b><p>دخل للوحة التسيير وبدا جهّز المحل ديالك مع NOBTI.</p></div><a href="./barber.html">بدا مع NOBTI ←</a></section>
 </main><footer><span>© <span id="year"></span> NOBTI — جميع الحقوق محفوظة</span><span>للتواصل: <a href="mailto:anaslaghouasli@gmail.com">anaslaghouasli@gmail.com</a></span></footer></div>
