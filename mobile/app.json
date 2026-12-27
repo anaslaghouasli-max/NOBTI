@@ -15,6 +15,14 @@
           "microphonePermission": "NOBTI ما كيحتاجش الميكروفون.",
           "recordAudioAndroid": false
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#102a22",
+          "defaultChannel": "default"
+        }
       ]
     ],
     "experiments": {
