@@ -24,13 +24,15 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#102a22"
-      }
+      },
+      "package": "ma.nobti.mobile"
     },
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
         "NSCameraUsageDescription": "NOBTI يحتاج الكاميرا باش يسكانّي QR Code ديال المحلات."
-      }
+      },
+      "bundleIdentifier": "ma.nobti.mobile"
     }
   }
 }
