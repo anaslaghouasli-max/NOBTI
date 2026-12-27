@@ -57,8 +57,8 @@ export default function HomeScreen() {
         onLoadStart={() => { setLoading(true); setFailed(false); }}
         onLoadEnd={() => setLoading(false)}
         onError={() => { setLoading(false); setFailed(true); }}
-        onHttpError={(event) => { if (event.nativeEvent.statusCode >= 500) setFailed(true); }}
-        onNavigationStateChange={(state) => setCanGoBack(state.canGoBack)}
+        onHttpError={(event: any) => { if (event.nativeEvent.statusCode >= 500) setFailed(true); }}
+        onNavigationStateChange={(state: any) => setCanGoBack(state.canGoBack)}
         onShouldStartLoadWithRequest={navigation}
         renderLoading={() => (
           <View style={styles.loader}><ActivityIndicator size="large" color="#d7ff70" /><Text style={styles.loadingText}>NOBTI</Text></View>
