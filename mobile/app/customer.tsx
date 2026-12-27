@@ -12,7 +12,7 @@ function getShopSlug(raw:string):string|null{
     const url=new URL(value);
     const slug=url.searchParams.get("shop");
     if(slug&&/^[a-z0-9-]{2,80}$/i.test(slug))return slug;
-    const match=url.pathname.match(/\\/shop\\/([a-z0-9-]+)/i);
+    const match=url.pathname.match(/\/shop\/([a-z0-9-]+)/i);
     if(match)return match[1];
   }catch{}
   return /^[a-z0-9-]{2,80}$/i.test(value)?value:null;
