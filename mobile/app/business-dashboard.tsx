@@ -72,8 +72,9 @@ export default function BusinessDashboard() {
   }
   async function shareShop(){
     if(!shop)return;
-    const link=`nobti://customer?shop=${encodeURIComponent(shop.slug)}`;
-    await Share.share({message:`خد نوبتك عند ${shop.name} عبر NOBTI.\nرابط التطبيق: ${link}\nرمز المحل: ${shop.slug}`});
+    const appLink=`nobti://customer?shop=${encodeURIComponent(shop.slug)}`;
+    const webLink=`https://nobti.anaslaghouasli.workers.dev/client.html?shop=${encodeURIComponent(shop.slug)}`;
+    await Share.share({message:`خد نوبتك عند ${shop.name} عبر NOBTI.\nفتح التطبيق: ${appLink}\nأو فتح الرابط: ${webLink}\nرمز المحل: ${shop.slug}`});
   }
   async function logout(){await supabase.auth.signOut();router.replace("/");}
 
