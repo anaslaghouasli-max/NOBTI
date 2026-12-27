@@ -26,7 +26,7 @@ export default function CustomerEntry(){
  function openShop(value:string){
   const slug=getShopSlug(value);
   if(!slug){setError("هاد QR ما فيهش رابط محل NOBTI صالح. تقدر تدخل رمز المحل يدوياً.");return;}
-  setError("");setScanning(false);router.push({pathname:"/customer-shop",params:{shop:slug}});
+  setError("");setScanning(false);router.push({pathname:"/customer-ticket",params:{shop:slug}});
  }
  if(scanning){
   return <SafeAreaView style={styles.safe}><View style={styles.scanHeader}><Pressable onPress={()=>{setScanning(false);setHandled(false);}}><Text style={styles.back}>رجوع ←</Text></Pressable><Text style={styles.scanTitle}>سكانّي QR Code</Text></View>
