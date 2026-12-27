@@ -1,3 +1,26 @@
+-- NOBTI: safe public queue position lookup and explicit WhatsApp consent.
+
+alter table public.queue_entries
+  add column if not exists whatsapp_opt_in boolean not null default false;
+
+create or replace function public.set_ticket_whatsapp_optin(p_token text, p_opt_in boolean)
+returns boolean
+language sql
+security definer
+set search_path = public
+as $
+  with changed as (
+    update public.queue_entries
+    set whatsapp_opt_in = coalesce(p_opt_in, false)
+    where public_token = p_token
+    returning 1
+  )
+  select exists(select 1 from changed);
+$;
+
+revoke all on function public.set_ticket_whatsapp_optin(text, boolean) from public;
+grant execute on function public.set_ticket_whatsapp_optin(text, boolean) to anon, authenticated;
+
 -- NOBTI: safe public queue position lookup by unguessable ticket token.
 -- Run this migration in Supabase SQL Editor after the existing shops/queue_entries tables exist.
 
