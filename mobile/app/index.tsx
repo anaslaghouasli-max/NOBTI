@@ -35,31 +35,46 @@ function RoleCard({
         pressed && styles.pressed
       ]}
     >
-      <View pointerEvents="none" style={[styles.cardOrb, business && styles.businessOrb]} />
-      <View style={styles.cardTop}>
-        <View style={styles.roleMeta}>
-          <Text style={[styles.cardEyebrow, business && styles.businessEyebrow]}>{eyebrow}</Text>
-          <Text style={[styles.cardNumber, business && styles.businessNumber]}>{number}</Text>
-        </View>
-        <View style={[styles.iconBubble, business && styles.businessIconBubble]}>
-          <Text style={[styles.icon, business && styles.businessIcon]}>{icon}</Text>
-        </View>
-      </View>
-
-      <Text style={[styles.cardTitle, business && styles.businessTitle]}>{title}</Text>
-      <Text style={[styles.cardDescription, business && styles.businessDescription]}>
-        {description}
-      </Text>
-
-      <View style={styles.cardBottom}>
-        <View style={[styles.cardAction, business && styles.businessAction]}>
-          <Text style={[styles.cardActionText, business && styles.businessActionText]}>{action}</Text>
-          <Text style={[styles.arrow, business && styles.businessArrow]}>←</Text>
-        </View>
-        <Text style={[styles.cardHint, business && styles.businessHint]}>
-          {business ? "لوحة التحكم الخاصة بك" : "خدمة مجانية وسهلة"}
-        </Text>
-      </View>
+      {business ? (
+        <>
+          <View pointerEvents="none" style={[styles.cardOrb, styles.businessOrb]} />
+          <View style={styles.cardTop}>
+            <View style={styles.roleMeta}>
+              <Text style={styles.businessEyebrow}>{eyebrow}</Text>
+              <Text style={styles.businessNumber}>{number}</Text>
+            </View>
+            <View style={styles.businessIconBubble}><Text style={styles.businessIcon}>{icon}</Text></View>
+          </View>
+          <Text style={styles.businessTitle}>{title}</Text>
+          <Text style={styles.businessDescription}>{description}</Text>
+          <View style={styles.businessBottom}>
+            <Text style={styles.businessHint}>لوحة التحكم الخاصة بك</Text>
+            <View style={styles.businessAction}>
+              <Text style={styles.businessActionText}>{action}</Text>
+              <Text style={styles.businessArrow}>←</Text>
+            </View>
+          </View>
+        </>
+      ) : (
+        <>
+          <View style={styles.customerTop}>
+            <View style={styles.customerIconBubble}><Text style={styles.customerIcon}>▦</Text></View>
+            <View style={styles.customerHeading}>
+              <Text style={styles.customerEyebrow}>{eyebrow}</Text>
+              <Text style={styles.customerTitle}>{title}</Text>
+            </View>
+            <Text style={styles.customerNumber}>{number}</Text>
+          </View>
+          <Text style={styles.customerDescription}>{description}</Text>
+          <View style={styles.customerBottom}>
+            <View style={styles.customerAction}>
+              <Text style={styles.customerActionText}>{action}</Text>
+              <Text style={styles.customerArrow}>←</Text>
+            </View>
+            <Text style={styles.customerHint}>مجانا · بلا إنشاء حساب</Text>
+          </View>
+        </>
+      )}
     </Pressable>
   );
 }
@@ -159,7 +174,22 @@ const styles = StyleSheet.create({
   sectionCount: { width: 37, height: 37, borderRadius: 13, backgroundColor: "#e6eddf", alignItems: "center", justifyContent: "center" },
   sectionCountText: { color: GREEN, fontSize: 11, fontWeight: "900" },
   roleCard: { borderRadius: 25, padding: 21, marginBottom: 14, borderWidth: 1, overflow: "hidden" },
-  customerCard: { backgroundColor: "#fffefa", borderColor: "#dfe8dc" },
+  customerTop: { flexDirection: "row", alignItems: "center", gap: 12 },
+  customerIconBubble: { width: 58, height: 58, borderRadius: 19, backgroundColor: GREEN, alignItems: "center", justifyContent: "center" },
+  customerIcon: { color: LIME, fontSize: 30, fontWeight: "900" },
+  customerHeading: { flex: 1, alignItems: "flex-end" },
+  customerEyebrow: { color: "#718568", fontSize: 9, fontWeight: "900", letterSpacing: 1 },
+  customerTitle: { color: GREEN, fontSize: 24, fontWeight: "900", marginTop: 4, textAlign: "right" },
+  customerNumber: { color: "#91a786", fontSize: 11, fontWeight: "900", alignSelf: "flex-start" },
+  customerDescription: { color: "#60745d", fontSize: 12, lineHeight: 22, textAlign: "right", marginTop: 15 },
+  customerBottom: { marginTop: 18, paddingTop: 14, borderTopWidth: 1, borderTopColor: "#d2e1c8", flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  customerAction: { flexDirection: "row", alignItems: "center", gap: 9, backgroundColor: GREEN, borderRadius: 14, paddingHorizontal: 15, paddingVertical: 12 },
+  customerActionText: { color: LIME, fontSize: 12, fontWeight: "900" },
+  customerArrow: { color: LIME, fontSize: 17, fontWeight: "900" },
+  customerHint: { color: "#73856c", fontSize: 9, fontWeight: "800" },
+  businessBottom: { marginTop: 19, paddingTop: 14, borderTopWidth: 1, borderTopColor: "#ffffff24", flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+
+  customerCard: { backgroundColor: "#e7f2d9", borderColor: "#cbdcbd", borderRadius: 28, padding: 20, marginBottom: 14, borderWidth: 1, overflow: "hidden" },
   businessCard: { backgroundColor: GREEN, borderColor: GREEN },
   pressed: { transform: [{ scale: 0.985 }], opacity: 0.94 },
   cardOrb: { position: "absolute", width: 150, height: 150, borderRadius: 80, backgroundColor: "#edf5e2", right: -78, bottom: -95 },
@@ -180,13 +210,13 @@ const styles = StyleSheet.create({
   businessDescription: { color: "#c4d4c8" },
   cardBottom: { marginTop: 19, paddingTop: 14, borderTopWidth: 1, borderTopColor: "#e9eee5", flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
   cardAction: { flexDirection: "row", alignItems: "center", gap: 9, backgroundColor: GREEN, borderRadius: 12, paddingHorizontal: 13, paddingVertical: 10 },
-  businessAction: { backgroundColor: LIME },
+  businessAction: { backgroundColor: LIME, flexDirection: "row", alignItems: "center", gap: 9, borderRadius: 12, paddingHorizontal: 13, paddingVertical: 10 },
   cardActionText: { color: "#fffefa", fontSize: 11, fontWeight: "900" },
   businessActionText: { color: GREEN },
   arrow: { color: LIME, fontSize: 16, fontWeight: "900" },
   businessArrow: { color: GREEN },
   cardHint: { color: "#8a9689", fontSize: 9, fontWeight: "700" },
-  businessHint: { color: "#9eb2a3" },
+  businessHint: { color: "#9eb2a3", fontSize: 9, fontWeight: "700" },
   footer: { alignItems: "center", paddingTop: 18, marginTop: 8 },
   footerLine: { height: 1, width: "100%", backgroundColor: "#e1e8dc", marginBottom: 19 },
   footerBrand: { color: GREEN, fontSize: 13, fontWeight: "900", letterSpacing: 2 },
