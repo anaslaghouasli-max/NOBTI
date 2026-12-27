@@ -9,7 +9,7 @@ const GREEN="#102a22",LIME="#d7ff70";
 type Ticket={ticket_number:number;status:string;people_ahead:number;estimated_wait_minutes:number};
 function rowOf(value:any):any{return Array.isArray(value)?(value[0]||{}):(value||{});}
 function normalizePhone(value:string):string{
- const digits=value.replace(/\\D/g,"");
+ const digits=value.replace(/\D/g,"");
  if(!digits)return "";
  if(!/^[67]\\d{8}$/.test(digits))throw new Error("دخل 9 أرقام بعد +212، بحال 612888251.");
  return "+212"+digits;
@@ -86,7 +86,7 @@ export default function CustomerTicket(){
    {!token?<View style={styles.card}>
     <Text style={styles.heading}>خد رقم الانتظار ديالك</Text><Text style={styles.description}>دخل الاسم ديالك، ورقم الهاتف اختياري، وغادي نسجلو النوبة ديالك.</Text>
     <Text style={styles.label}>الاسم</Text><TextInput value={name} onChangeText={setName} maxLength={35} placeholder="الاسم ديالك" placeholderTextColor="#9aa69a" style={styles.input}/>
-    <Text style={styles.label}>رقم الهاتف (اختياري)</Text><View style={styles.phoneRow}><Text style={styles.prefix}>+212</Text><TextInput value={phone} onChangeText={v=>setPhone(v.replace(/\\D/g,"").slice(0,9))} keyboardType="phone-pad" maxLength={9} placeholder="612345678" placeholderTextColor="#9aa69a" style={[styles.input,{flex:1,textAlign:"left"}]}/></View>
+    <Text style={styles.label}>رقم الهاتف (اختياري)</Text><View style={styles.phoneRow}><Text style={styles.prefix}>+212</Text><TextInput value={phone} onChangeText={v=>setPhone(v.replace(/\D/g,"").slice(0,9))} keyboardType="phone-pad" maxLength={9} placeholder="612345678" placeholderTextColor="#9aa69a" style={[styles.input,{flex:1,textAlign:"left"}]}/></View>
     <View style={styles.consentRow}><Switch value={whatsapp} onValueChange={setWhatsapp} trackColor={{false:"#dce5d8",true:"#9fc66d"}} thumbColor={whatsapp?GREEN:"#fff"}/><Text style={styles.consent}>نوافق يتواصل معايا المحل عبر WhatsApp بخصوص النوبة ديالي.</Text></View>
     {message?<Text style={styles.error}>{message}</Text>:null}
     <Pressable disabled={busy} onPress={join} style={({pressed})=>[styles.primary,pressed&&styles.pressed,busy&&styles.disabled]}>{busy?<ActivityIndicator color={GREEN}/>:<Text style={styles.primaryText}>خذ نوبتي</Text>}</Pressable>
