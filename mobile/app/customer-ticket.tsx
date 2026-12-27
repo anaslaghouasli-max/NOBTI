@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { supabase } from "../lib/supabase";
 import { registerQueuePushToken } from "../lib/push-notifications";
@@ -82,8 +82,8 @@ export default function CustomerTicket(){
  const statusText=ticket?.status==="serving"?"جا دورك، مرحبا بيك!":ticket?.status==="done"?"تكلفات الخدمة ديالك. شكراً!":ticket?.status==="cancelled"?"النوبة تلغات.":"كتسنى دورك";
  if(loadingSaved)return <SafeAreaView style={styles.safe}><View style={styles.center}><ActivityIndicator color={GREEN}/><Text style={styles.muted}>كنقلبو على النوبة ديالك...</Text></View></SafeAreaView>;
 
- return <SafeAreaView style={styles.safe}>
-  <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+ return <SafeAreaView style={styles.safe}><KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==="ios"?"padding":"height"}>
+  <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
    <View style={styles.header}><Pressable onPress={()=>router.back()}><Text style={styles.back}>رجوع ←</Text></Pressable><Text style={styles.brand}>NOBTI</Text><View style={{width:44}}/></View>
    <View style={styles.hero}><Text style={styles.kicker}>CUSTOMER SPACE</Text><Text style={styles.heroTitle}>نوبتك عندنا</Text><Text style={styles.heroCopy}>المحل: {slug.replace(/[-_]/g," ")}</Text></View>
    {!token?<View style={styles.card}>
@@ -107,7 +107,7 @@ export default function CustomerTicket(){
    </View>}
    <Text style={styles.foot}>خليك مرتاح، تقدر تتبع دورك من تليفونك.</Text>
   </ScrollView>
- </SafeAreaView>;
+ </KeyboardAvoidingView></SafeAreaView>;
 }
 const styles=StyleSheet.create({
  safe:{flex:1,backgroundColor:"#f2f4ed"},container:{padding:19,paddingBottom:35,maxWidth:560,width:"100%",alignSelf:"center"},center:{flex:1,alignItems:"center",justifyContent:"center",gap:12},muted:{color:"#7c897d",fontSize:11},
